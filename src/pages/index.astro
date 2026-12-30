@@ -1,0 +1,28 @@
+---
+import '../styles/site.css';
+import {projects,links,series} from '../site.js';
+import videos from '../data/videos.json';
+const [app,wifi,rec]=projects;
+const watch=(id)=>'https://www.youtube.com/watch?v='+id;
+const [latest,...recent]=videos;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Asyncapp — Small tools. Big use.</title><meta name="description" content="Explore AppDrop, WiFi Mirror, RECedit and more projects from Asyncapp."/><meta property="og:title" content="Asyncapp — Small tools. Big use."/><meta property="og:type" content="website"/><meta property="og:image" content="/social.png"/><meta property="og:description" content="AppDrop, WiFi Mirror, RECedit and videos from Asyncapp."/><link rel="icon" href="/asyncapp.svg"/></head><body>
+<header class="flex items-center justify-between"><a class="brand" href="#"><img width="39" height="41" src="/asyncapp.svg" alt=""/>Asyncapp</a><nav><a href="#projects">Projects</a>{Object.entries(links).map(([name,url])=><a href={name==="YouTube"?"#youtube":url}>{name}</a>)}</nav><button aria-label="Toggle color theme" id="theme">◐</button></header>
+<main><section class="hero"><div class="intro"><h1>Small tools.<br/>Big use<span>.</span></h1><div class="poster" aria-hidden="true"><div class="orbit"></div><img src="/asyncapp.svg" alt=""/><i class="spark">✦</i><i class="spark small">✦</i></div></div>
+<div id="projects" class="cards">{projects.map(p=><a class="card" style={'--accent:'+p.color} href={'#'+p.id}>{p.wordmark?<div><img class="wordmark" src={p.wordmark} alt={p.name} width="127" height="64"/><small>{p.summary}</small></div>:<><div class="icon"><img class="project-logo" src={p.logo} alt="" width="40" height="40"/></div><div><strong>{p.name}</strong><small>{p.summary}</small></div></>}<b aria-hidden="true">↓</b></a>)}</div></section>
+<section id="appdrop" class="feature"><article><strong class="label"><img class="project-logo" src={app.logo} width="34" height="34" alt=""/>{app.name}</strong><h2>Drop builds.<br/>Install anywhere.</h2><p>{app.description}</p><a class="action" href={app.url}>Open AppDrop ↗</a>{app.repo&&<a href={app.repo}>GitHub</a>}</article><div class="art" role="img" aria-label="Illustration of IPA and APK build files dropping into a tray"><div class="file ipa">IPA</div><div class="file apk">APK</div><div class="tray"><span>↓</span></div></div></section>
+<section id="wifi" class="feature wifi"><article><strong class="label"><img class="project-logo" src={wifi.logo} width="34" height="34" alt=""/>{wifi.name}</strong><h2>{wifi.headline}</h2><p>{wifi.description}</p><div class="actions"><a class="action" href={wifi.play}>Google Play ↗</a><a class="action secondary" href={wifi.url}>Web app ↗</a>{wifi.repo&&<a class="action secondary" href={wifi.repo}>GitHub ↗</a>}</div></article><div class="devices" aria-hidden="true"><div class="monitor"><img class="project-logo" src={wifi.logo} alt=""/></div><div class="phone"><img class="project-logo" src={wifi.logo} alt=""/></div></div></section>
+<section id="recedit" class="feature rec"><article><img class="wordmark" src={rec.wordmark} alt={rec.name} width="199" height="100"/><h2>Record it.<br/>Edit it.</h2><p>{rec.description}</p><div class="actions"><a class="action" href={rec.url}>Open RECedit ↗</a><a class="action secondary" href={rec.repo}>GitHub ↗</a></div></article><img class="shot" loading="lazy" src={rec.shot} alt="The RECedit timeline editor" width="1240" height="780"/></section>
+<section id="youtube" class="channel"><div class="channelhead"><h2>YouTube</h2><a class="action" href={links.YouTube}>Subscribe ↗</a></div><a class="latest" href={watch(latest.id)}><div class="still"><img loading="lazy" src={latest.thumbnail} alt="" width="480" height="270"/><span aria-hidden="true">▶</span></div><div><small>Latest video</small><h3>{latest.title}</h3></div></a><div class="recent">{recent.slice(0,3).map(v=><a href={watch(v.id)}><img loading="lazy" src={v.thumbnail} width="480" height="270" alt=""/><h3>{v.title}</h3></a>)}</div><article class="series"><h3>{series.name}</h3><div>{series.topics.map(t=><a href={watch(t.id)}>{t.name} ↗</a>)}</div></article></section>
+<section class="about-card" id="about">
+  <img src="/navneet.png" class="avatar" alt="Navneet Prajapati" width="100" height="100" loading="lazy"/>
+  <h2>About me</h2>
+  <a class="action" href={links.About} aria-label="Know more about Navneet Prajapati">Know more ↗</a>
+</section>
+</main>
+<footer><strong>Asyncapp</strong><div>{Object.entries(links).map(([name,url])=><a href={url}>{name==='About'?'Portfolio':name}</a>)}</div></footer>
+<script is:inline>
+const root=document.documentElement;
+try{root.dataset.theme=localStorage.getItem('theme')||''}catch{}
+document.getElementById('theme').onclick=()=>{const dark=getComputedStyle(root).colorScheme==='dark';root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
+</script></body></html>

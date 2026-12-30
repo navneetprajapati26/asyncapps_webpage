@@ -1,0 +1,1 @@
+{"name":"asyncapp","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","prebuild":"python3 scripts/videos.py"},"dependencies":{"@tailwindcss/vite":"^4.3.5","astro":"^5.18.2","tailwindcss":"^4.3.5"}}
